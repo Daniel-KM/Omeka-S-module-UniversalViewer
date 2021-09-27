@@ -44,6 +44,17 @@ class SiteSettingsFieldset extends SettingsFieldset
                     'id' => 'universalviewer_config_theme',
                 ],
             ])
+            ->add([
+                'name' => 'universalviewer_skip_default_css',
+                'type' => Element\Checkbox::class,
+                'options' => [
+                    'element_group' => 'player',
+                    'label' => 'Universal Viewer: Skip default css', // @translate
+                ],
+                'attributes' => [
+                    'id' => 'universalviewer_skip_default_css',
+                ],
+            ])
         ;
     }
 }

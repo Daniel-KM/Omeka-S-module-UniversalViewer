@@ -230,6 +230,12 @@ class UniversalViewer extends AbstractHelper
         return false;
     }
 
+    protected function skipDefaultCss(): bool
+    {
+        return $this->isSite
+            && (bool) $this->view->siteSetting('universalviewer_skip_default_css', false);
+    }
+
     /**
      * Render a universal viewer v2, v3 or v4 for a url, according to options.
      *
@@ -259,8 +265,10 @@ class UniversalViewer extends AbstractHelper
         $siteSetting = $plugins->get('siteSetting');
         $mainOrSiteSetting = $this->isSite ? $siteSetting : $setting;
 
-        $this->view->headLink()
-            ->prependStylesheet($assetUrl('css/universal-viewer.css', 'UniversalViewer'));
+        if (!$this->skipDefaultCss()) {
+            $this->view->headLink()
+                ->prependStylesheet($assetUrl('css/universal-viewer.css', 'UniversalViewer'));
+        }
         $this->view->headScript()
             ->appendFile(
                 $assetUrl('vendor/uv2/lib/embed.js', 'UniversalViewer', false, false),
@@ -316,8 +324,11 @@ class UniversalViewer extends AbstractHelper
         $mainOrSiteSetting = $this->isSite ? $siteSetting : $setting;
         */
 
+        if (!$this->skipDefaultCss()) {
+            $this->view->headLink()
+                ->prependStylesheet($assetUrl('css/universal-viewer.css', 'UniversalViewer'));
+        }
         $this->view->headLink()
-            ->prependStylesheet($assetUrl('css/universal-viewer.css', 'UniversalViewer'))
             ->prependStylesheet($assetUrl("vendor/uv3/uv.css", 'UniversalViewer'));
         $this->view->headScript()
             ->appendFile($assetUrl("vendor/uv3/lib/offline.js", 'UniversalViewer'), 'text/javascript', ['defer' => 'defer'])
@@ -354,8 +365,11 @@ class UniversalViewer extends AbstractHelper
         $siteSetting = $plugins->get('siteSetting');
         $mainOrSiteSetting = $this->isSite ? $siteSetting : $setting;
 
+        if (!$this->skipDefaultCss()) {
+            $this->view->headLink()
+                ->prependStylesheet($assetUrl('css/universal-viewer.css', 'UniversalViewer'));
+        }
         $this->view->headLink()
-            ->prependStylesheet($assetUrl('css/universal-viewer.css', 'UniversalViewer'))
             ->prependStylesheet($assetUrl("vendor/uv/uv.css", 'UniversalViewer'));
         $this->view->headScript()
            ->appendFile($assetUrl("vendor/uv/umd/UV.js", 'UniversalViewer'), 'text/javascript', ['defer' => 'defer']);

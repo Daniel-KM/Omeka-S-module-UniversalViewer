@@ -159,6 +159,7 @@ return [
                 'after/items',
             ],
             'universalviewer_config_theme' => false,
+            'universalviewer_skip_default_css' => false,
         ],
     ],
 ];
