@@ -154,11 +154,6 @@ class Module extends AbstractModule
     public function handleViewBrowseAfterItem(Event $event): void
     {
         $services = $this->getServiceLocator();
-        $currentTheme = $services->get('Omeka\Site\ThemeManager')->getCurrentTheme();
-        if (method_exists($currentTheme, 'isConfigurableResourcePageBlocks') && $currentTheme->isConfigurableResourcePageBlocks()) {
-            return;
-        }
-
         $siteSettings = $services->get('Omeka\Settings\Site');
         $placements = $siteSettings->get('universalviewer_placement', ['after/items']);
         if (!in_array('browse/items', $placements)) {
@@ -181,11 +176,6 @@ class Module extends AbstractModule
     public function handleViewBrowseAfterItemSet(Event $event): void
     {
         $services = $this->getServiceLocator();
-        $currentTheme = $services->get('Omeka\Site\ThemeManager')->getCurrentTheme();
-        if (method_exists($currentTheme, 'isConfigurableResourcePageBlocks') && $currentTheme->isConfigurableResourcePageBlocks()) {
-            return;
-        }
-
         $siteSettings = $services->get('Omeka\Settings\Site');
         $placements = $siteSettings->get('universalviewer_placement', ['after/items']);
         if (!in_array('browse/item_sets', $placements)) {
