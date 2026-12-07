@@ -188,6 +188,9 @@ class UniversalViewer extends AbstractHelper
                     // not displayable.');
                     return '';
                 }
+                if (!$this->hasManagedMedia($medias)) {
+                    return '';
+                }
                 break;
             case 'item_sets':
                 /** @var \Omeka\Api\Representation\ItemSetRepresentation $resource */
@@ -200,6 +203,31 @@ class UniversalViewer extends AbstractHelper
 
         $urlManifest = $view->iiifUrl($resource);
         return $this->render($urlManifest, $options, $resourceName);
+    }
+
+    /**
+     * Check if at least one media is displayable by the viewer.
+     *
+     * The legacy hardcoded "iiif" renderer is used when the module Iiif Server
+     * is not installed.
+     */
+    protected function hasManagedMedia(array $medias): bool
+    {
+        $plugins = $this->getView()->getHelperPluginManager();
+        $isIiifMedia = $plugins->has('isIiifMedia')
+            ? $plugins->get('isIiifMedia')
+            : fn ($media, $type = null) => $media->renderer() === 'iiif';
+
+        foreach ($medias as $media) {
+            $mediaType = (string) $media->mediaType();
+            if ($isIiifMedia($media)
+                || in_array(strtok($mediaType, '/'), ['image', 'audio', 'video', 'model'])
+                || $mediaType === 'application/pdf'
+            ) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
