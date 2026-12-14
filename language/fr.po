@@ -207,3 +207,7 @@ msgstr "Universal Viewer : Utiliser la config du thème pour v4 (obsolète)"
 #~ msgstr ""
 #~ "La propriété permettant d’indiquer l’url du manifeste pour la "
 #~ "visionneuse, par exemple  \"dcterms:hasFormat\" ou \"dcterms:isFormatOf\"."
+
+#: src/Form/SiteSettingsFieldset.php
+msgid "Universal Viewer: Skip default css"
+msgstr "Universal Viewer : Ignorer le css par défaut"
